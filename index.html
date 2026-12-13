@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>UNY atelier</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3f1ec">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="UNY atelier">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<style id="coquille">
+html,body{height:100%;margin:0;background:#f3f1ec}
+#porte{position:fixed;inset:0;display:grid;place-items:center;padding:24px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2328;background:radial-gradient(ellipse at 50% 30%,#fdfcfa,#e4e0d8)}
+#porte .boite{width:min(400px,100%);background:#fff;border-radius:18px;box-shadow:0 1px 2px #0000000d,0 10px 40px #0000001a;padding:28px 26px 22px;text-align:center}
+#porte svg{width:110px;height:110px;display:block;margin:-10px auto 2px}
+#porte h1{font-size:21px;margin:0 0 4px;font-weight:650}
+#porte p{margin:6px 0;color:#6b7280;font-size:13.5px}
+#porte form{margin-top:18px;display:grid;gap:10px}
+#porte input{font:600 19px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-align:center;text-transform:uppercase;padding:13px 10px;border:1px solid #d6d2c9;border-radius:11px;color:#1f2328;background:#fff;width:100%;box-sizing:border-box}
+#porte input:focus{outline:2px solid #3d4fc4;outline-offset:1px}
+#porte button{font:600 16px/1 system-ui,-apple-system,sans-serif;padding:14px;border-radius:11px;border:0;background:#3d4fc4;color:#fff;cursor:pointer}
+#porte button:disabled{opacity:.5}
+#porte .msg{min-height:20px;color:#b5532f;font-size:13px;margin:4px 0 0}
+#porte .msg.ok{color:#3d4fc4}
+#porte .pied{margin-top:16px;font-size:11.5px;color:#a8a296}
+#porte .pied a{color:inherit}
+</style>
+<style id="enveloppe">
+#majUny{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#1f2328;color:#fff;padding:10px 12px 10px 16px;border-radius:12px;box-shadow:0 10px 30px #0004;font:14px/1.3 system-ui,-apple-system,sans-serif;max-width:calc(100vw - 24px)}
+#majUny button{font:600 14px/1 system-ui,-apple-system,sans-serif;border:0;border-radius:8px;padding:9px 12px;cursor:pointer}
+#majUny .oui{background:#fff;color:#1f2328}#majUny .non{background:transparent;color:#cfd3da}
+#alerteUny{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:60;background:#b5532f;color:#fff;padding:10px 14px;border-radius:10px;font:13.5px/1.35 system-ui,-apple-system,sans-serif;text-align:center}
+.marque small.testeur{font-weight:500;font-size:11px;color:#6b7280;background:#f3f1ec;border-radius:10px;padding:2px 8px;margin-left:2px}
+@media(max-width:1100px){.marque small.testeur{display:none}}
+</style>
+</head><body>
+<div id="porte" hidden><div class="boite">
+<svg viewBox="240 300 560 470" aria-label="UNY"><circle cx="357" cy="415" r="15"/><circle cx="396.6" cy="415" r="15"/><path d="M735.749,646.11C735.749,646.11 730.413,653.672 727.791,656.179C711.974,671.301 697.365,675.287 697.365,675.287C697.365,675.287 659.381,688.353 617.637,658.948C575.893,629.542 579.017,572.882 579.017,572.882C579.017,572.882 580.799,419.562 580.978,417.772C581.157,415.982 584.557,335.989 525.535,341.2C466.512,346.411 472.012,416.524 472.012,416.524C472.012,416.524 476.117,551.136 473.962,563.804C471.806,576.472 467.35,671.414 374.602,664.586C281.854,657.757 286.41,567.488 286.41,567.488L286.054,447.999L262.753,448.028L262.773,441.654L280.849,441.578L348.15,441.595L348.154,448.042L325.603,448.041L325.757,571.333C325.757,571.333 325.116,644.334 363.806,655.819C402.495,667.303 435.201,637.816 432.982,562.577C430.764,487.339 431.625,448.363 431.625,448.363C431.625,448.363 435.171,362.218 488.708,341.2C542.244,320.182 575.516,336.361 605.473,377.728C635.429,419.095 614.627,474.925 620.44,570.894C622.534,605.452 621.001,632.639 634.141,650.222C640.636,658.913 648.992,665.158 658.322,668.591C667.733,672.053 677.94,671.703 688.619,670.015C703.115,667.723 715.264,660.623 729.105,642.722C731.603,639.492 735.175,632.042 735.175,632.042L735.749,540.265L735.942,449.215L712.019,449.201L712.078,442.413L777.758,442.403C777.758,442.403 779.338,639.613 779.316,644.908L779.607,676.461C779.607,676.461 760.869,726.065 695.791,747.074C688.582,749.402 658.665,747.015 636.208,743.438C628.672,742.238 621.889,741.403 617.202,739.899C605.206,736.047 587.671,733.175 580.374,733.452C576.2,733.611 570.788,733.345 567.272,733.951C564.439,734.44 561.933,737.449 559.988,738.445C558.282,739.319 556.984,738.274 556.613,737.619C553.372,731.9 578.084,711.427 589.579,705.891C598.698,701.498 628.077,712.522 650.422,716.371C669.249,719.614 693.926,726.251 708.716,725.579C740.019,724.157 735.811,705.434 735.867,692.342C735.911,682.145 735.749,646.11 735.749,646.11Z"/></svg>
+<h1>UNY atelier</h1>
+<p id="porteTexte">Version de test privée. Entre le code d'accès personnel que tu as reçu.</p>
+<form id="porteForm" autocomplete="off">
+<input id="porteCode" name="code" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20" aria-label="Code d'accès">
+<button id="porteBtn" type="submit">Ouvrir l'atelier</button>
+<p class="msg" id="porteMsg" role="status"></p>
+</form>
+<p class="pied">Merci de ne pas partager ton code · version 20261213 · <a href="LICENCES.txt" target="_blank" rel="noopener">licences</a></p>
+</div></div>
+<script>
+(() => {
+'use strict'
+const VERSION = '20261213-0937-3c4ef5', BIN = 'atelier.3c4ef5166a.bin', SEL = 'Ocx/JCBxscLllAGCxPauCg==', ITER = 300000, ENTREES = {"6b291ef6df02766f":{"iv":"TLVbRzuyrsGdDBzC","ct":"8VDDhcRQxMkP09BQUQhsGLZwZVHPBaqq0S/vhBEuhL94eiyJxWYnIna3v/v3VNON5e9q4CqqcqyjAWW9fAN+ZMCk6z4BeOnY19juA5+TILzaRLW2"},"e4869970b095760a":{"iv":"5c9MrR4ngc9UFpOo","ct":"buAI2MYtrrwBUgfA3P28+dTXFoDirUEA/sg+Jz+GJg7w9dGhM73ufNkWBxARUSrZ42/O0Hd0bubO46R7sniQh03VeUh+KWidGyX+AFXHjfiqm4V8"},"b3d68fe8143cef34":{"iv":"MTar+DnnZ6LKiiab","ct":"8EgXPBGFxYEm5GQ4aRQDyT9C3rZPyhvLgV7RNTvdB6CmBL7WyKsv52++V84mRe62E1bXJACq+/WPVMGxZuMpQSVtNeOtUCfkPHJAXULgEigBt4NLA4dxdF4="},"27707475bbbfc502":{"iv":"Z6haCyX1rfumwgGp","ct":"TJVIwqUZZ05VY8DeHTE7/8tHPCc36YarF0AzgkUjQV5iKxmEkDYtu3B36yYdkG1ShNNoJHF2Hj/jeQz6Hr02W/7/yz0f7VYWYHp3z+YLKNMi5Bc3BhA0bgE="},"5d9a7fd6e2ad0693":{"iv":"pmEtfBa/T+aBs5Pe","ct":"Y1bdZiKNtLrKJC/vv5+DeDBA0uK8rf/oD7lI7jg//CqLcWxo2GSV0C8GJYJWgg54gPsa5ZxSHDBnNDSOIo3eR5Dxi4D2qV7OUT8rUO+6Sf4n81sgyJ12EBI="},"6413d85a85518603":{"iv":"rKiSo1iPaD+SRg9N","ct":"tL4Qk9bNx1jwa4esGwM3cJjgaVdEq6K0csugLnZ3zcMYKQVIDTJc+wuuVp2ZUl6cLH3b5QAPgXAEnGC7lZDBLNvJOutXG1r3mAqnfNbv/rqdvdcP+mQ/"},"b353bf5fe91aa388":{"iv":"EKc6wrEvnNFf5LsW","ct":"ocaA0HfFAF0R1p+UarFDtCvAyv2g/Za1mras69J3AP0wtUUtv4vMXXfKBhd5CBbdHXAjFJMHK7jKAG89tSusz8jPI6+Vjo56boY5yTuvEF411QakPzjM"},"7c13ecb6860e8b8d":{"iv":"xYTq3o18SUnm6tGz","ct":"X42qDmhbSKnrOB/2c+YRqIaO0DmZY+xeyNPqz76LF13LeMvoAxCKY8DECpB2amLHi5vcGcxTRu7ecc8fgfO8SWMtWEsoOk17NpALdsI5/+WYkpFqaNB4"},"9f4a961c81dbdabf":{"iv":"8Wmy9iyKeCCXmt+o","ct":"ZVzbUMJgeCWLMuDoU2mSiMyqP22U9rVwokHu/eTuMyoCKqp+60eb+NoEAFUGnGMnPhSAVRnuGH0NSVtCiG7g1J895aH94fdtvtM7lLFYvD4hHJzrOVV7"},"d087ca84021526f8":{"iv":"uJQhH5xhdVeNBcKw","ct":"RpBCs/Z3XGKuDA9pG42W5UXlHGDe7/wtrXZz+Jfgs1NCL93rCZFHl92WIiRmCFTLMHsA82BJmXT3/L6IzXS25sZ0PGjZOMbt1Z6+Ecz9g9h9e2pFr5ZQ"},"1611087356f8c47b":{"iv":"1Xv7g1KR7bbSZ4CC","ct":"ATxV9ovNuZdarIg1S20oWF5sAlFrI/w42rqyPCFZr5rnYK+WGeYhno4LsLxnkRckU1H0IDhoui/sqPsOJLqzit7Hj2j8DqT4RqyfLDwdT08KLKD0/coN"},"24b547c50672faed":{"iv":"8RSXLk80gsHhgd+h","ct":"NO6fiLnzzrRfpEH/SAmYRltPgvdwjyxAJpGzIiKX1pkdS+BGpWB17ykabAguFtSgxfbIbITIIBIL5U0YtKLh2vOUrgwAOOotFZkI+oPTUJhffrKDGkp4"},"1f79bef88728414a":{"iv":"CVIzKCb/tgp7Lcsg","ct":"GXzeBGu0Jn/JzZ3EErjdWyYJ0kWQ+82yEiLRjhQhJu9CYyI46pVh6zvq3hUyR1A7wR7HlItYNTqtVFleA9ghHA2yFsbgi8rYhOs1hCaEFiJonOkX++ry"},"0f84c213bba6a0c7":{"iv":"rzbzUs8bNd7piZ2v","ct":"Km4p//XJ/Hdzh6eWdiTDdKQ2IyPrB2lzhE/rIk8f9pEhAH9clZc79R7FQfX8n1N4aTchDxI1AA5a4B4rssSn1DgwcAi2JGBRTBqaxA7mwWa42gncEYiF"},"009fdc749e2a2dc5":{"iv":"o2qiL796l8mTFUzU","ct":"pobEoIl3IyepfvZU0gjR11HzuU65PU5zKU04eAClFczVYJPM428q/r9lIQ95mGrgQ9RSIfC75B/IWttUubOcoqw+2rcWh6hnUzfRoLSbzWOgXOMpSZKd"},"d468d69bdfcdde48":{"iv":"voTDqkWyXtaiC+0q","ct":"uToK1Bxph/OsOjWRAZ0VOGB2XELTbcWWV4hXkQjLXadyeft381PcEeiXKKR7aAMLvMcPT7+j5pG1IevU3KP3LR/V818eWwxotdpJVavn8wJZ7eNYt2vc"},"896366c71087ca0c":{"iv":"vFhOvb5/TmmtHbCw","ct":"SHh1ySUvQYaXkHM2h+Rl3GKZ4NuqqwMqVdWF4vgjlVkbD2EkIo0Zn0sbSbHbIsX/6hblyLeZR072CSXylhvaE4TZB/8CN8Aq+riJozre4BGiTiude9DO"},"c8cc92ffdabcd0bf":{"iv":"205abRvIlnveMoab","ct":"w/tV4TH4UmtyfVyCt+cKNm32DBjnMkSu81pYEgXXrexmsyHqkslIiht/QmavKgpaFBXlsbiRyIS5Rhsd+3czCrS2gCOHPdbEmQZ/1J0rtfm1FqXgx5T9"},"52b7bbddff67724f":{"iv":"yB/Zw5W+lnQtQOyC","ct":"7ca0u6f4/KWVK3Bwh0tcqcYnuljMaOrvdB2FlW3yULQ7uejN8uf8cwh+D3veQG26ySoJoEMJrUnjv12tI7Xjhd7RgdF++Rs4lhMTlKAj+7X1qT0kwVKe"},"ac0b411b24c79c78":{"iv":"TDZ/Zzd6EayS5u4u","ct":"HVeYBI4e0SfVnYAj5XgN733U6CYV7Iujb1QX/mH+GQWja5oInzr/DpA0tgEd+2iiMotpYDLECJYwY7cbohaBLOpMeJ7QA6tFfZaGI15o6bP7S7IyTRVG"},"90da4b3039b060ee":{"iv":"v4lsQWj4ji31jMvz","ct":"OHoFLmXLSgbzgz/Kb/L+WR+bgEbcGstCM2z9aF22jgQBUTnDWz6Lc37WWdXmQWTO8McNJnipbTYHlHvRyVPZ/9D/vmfgqAuljXEiRYG3vARDPniSDuBO"},"c8d31f13207c66f8":{"iv":"XOsquLXjz3CrgwD8","ct":"dssPTAX2COoZqL099E9iN6idWscQQiNZIcXddjO8EskH2VFQNIQ101FgxXIJiKv+FTXFu+P1UGxkzslFOH6rIy0BqO2CKACPzOui/P98kvsNYq3S5XZY"},"35301ddf6a882a8e":{"iv":"fazY63Ln1kWndsR+","ct":"hW6iyDDvEB6ad59OD6EnhBRJFm44+t6P5t3yBfKGvbzs3BbiJuUE/2JI+I9OLMbihvb5LH0NU+MlAU+Fn1f8+KfCdnvzalFBLp1S1F54eyJBsHDSeYBP"},"d585118fc6e20f23":{"iv":"Nfsy/wtDzGSoYTga","ct":"Cv2Vq/I3T40dEh4NXF/DqLrtk2YO7Ab1Mt7rjQfPzD0BPgCEfoDWAHFTHkU50YxJqrTCSy/b4VzRWaAukbed47HjIQbCXtA6ON7XPn1A1sc+J3LXT7RV"},"486146343df4b097":{"iv":"11VGjKyizoElW0c9","ct":"PzgX/l6EURvxVs51HgtQbMOJ0miNPkXlxFbfBe3/AfUiJnBOPAp44qFwH0oXCASmH90Ufu9DW2wWr5/YuzYIcA8t+GSFZ93Pls7P2c1cWfhlZ3gyK+ou"},"51d1a13cf79e23e9":{"iv":"cra/mUcnarVs875O","ct":"AOkCL8/o6liCShAcrlu+EvI+Fk1NqUtruUnfRaxx5x9BGSVhVJ0xDO5InInhkHwFe7xJfdgGeWf99eH3WvXor7c6J5yOryn3N7K2/OPkLuqvcBRgTZMP"},"1bf308c6b2357e51":{"iv":"3+ttrFE1UVyYAh3d","ct":"VetscZ2UntZ5hmfXBX9hZbajyVVdT3d56DUlr5FIBLhGqW30Is/zkjKQIsJrKHo4FW/oe0+Ivw1jIeKKef+embFok+oxEEiyXm7IAEDegJo2BvKGUbxk"},"b223afce6aaf7caa":{"iv":"W14CMGBZgsdbTj4Q","ct":"FQxsGVc0ITXNT1DnHjlgvJLYyPKZ6ow5+YIj1dvttJyMEkDkdS3Oz3T1UFiKYJx4B76/Li/Z3SKe7iVYZoQL9Pf5T7bVvKK6GCHIgl8RalhTjHWnZsgX"},"5b7255db5091c61b":{"iv":"z9ojpj4Fx77SwhpQ","ct":"mPFWKz7qgD85XT36eoJkYRSDnjVKbCEmlPmlUuzuWK2BsokXtDwf3jfcr1gh4m3MFS555r+cPITyUguIXruCexlgZOs8fHJM3SgS5tQCV70Nniqw8Ab6"},"3e5cfac0cb54c24f":{"iv":"JGDnRcQnfHLn85rq","ct":"Jj2ucaqPrnbC0f8nivnqT4hZT9CH+0R2j0pHaH8tmwUjU7YwlIEF6YSsgyVJMOillZgAQj/+xocdjgK52x6/KaNFciG5EvCRmIpqxpW0YzELFrqt+jYy"},"eca2ad6df752575e":{"iv":"7tjc3XIBOnODfdNN","ct":"m2dB6F65TYwU7eOKRbkPXYMraDbynwL4hymsBBNkNjmTmYNzXBn1XhhaLz1VRrpQLMhc9fpPpWd59HJlwNFYDNetr7OlJk1ItEOuK21bVV3+ByNv7FA1"},"2db7b200e5c60936":{"iv":"aI5YzVhXx7WHB5Ct","ct":"bvd1Md6wZ1sOTSPm3BOQY9olVJ0O5opNbmtwWU2FpZST78V6dSC7JgKpO61PDgvBub60zuBQrSpKEQB7nfApOONtPSayvw+Xzlf04iFQZvpkd1VnnDYk"},"7bb992ae78f84ef6":{"iv":"h5H6Si1Wk7OX8+3Y","ct":"P+yDrlTS59xG0nFVZQPuXF7T4ip/GYsHscABuiDIUsx8apINl8s2b5ouWTZB2IUjnzjuIP+FdfkpTKSzYEqr0REm0KC5k8MiltG4QdMddTwfVLOAkyiD"},"37f5b37a772840b8":{"iv":"Z2VSiLEyihgSf5tX","ct":"iWmAfMpblhmdy4N7Gm+5VyCRmged9eHBDFRzWDDdTR6u/XBiNhvhzddXa1kPmqqiFTlDVd2Llm5UARdWjrOpK0OVE/D6mVz36Km5K9gJOujsT9lOwYAf"},"80e9143152927ae0":{"iv":"s+EtYRUoFVZMXonA","ct":"RdB4XUF4c2cxXTlFJpJ44C+Ipi7x7q0NmZ7GECbQ34wbyBUmFQCmZH7Y81O3l7mEHbGPCKQoP2ug30UTEXy/MB2wuK7N/sVwa0tijlGpN3Tlo8x37e7u"}}
+const $ = (id) => document.getElementById(id)
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
+const hex = (a) => Array.from(a, (x) => x.toString(16).padStart(2, '0')).join('')
+const norm = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '')
+const LS = (() => { try { const s = window.localStorage; s.getItem('x'); return s } catch (e) { return null } })()
+
+// ---------- stockage fiable : IndexedDB (principal) + copie dans localStorage (secours) ----------
+// L'atelier lit et écrit « localStorage » ; ici, ce nom désigne l'objet stock ci-dessous (passé en paramètre au code de
+// l'atelier). Chaque écriture est datée : au démarrage, on garde la copie la plus récente des deux.
+const DB = 'uny-atelier', ST = 'kv', TS = 'uny-t:', CLE_ACCES = 'uny-acces'
+let db = null, echecIDB = false, horloge = 0
+const mem = new Map(), stamp = new Map(), enAttente = new Set()
+let ecriture = null
+const ouvreDB = () => new Promise((ok) => {
+  try {
+    const r = indexedDB.open(DB, 1)
+    r.onupgradeneeded = () => r.result.createObjectStore(ST)
+    r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); r.onblocked = () => ok(null)
+  } catch (e) { ok(null) }
+})
+const lisDB = () => new Promise((ok) => {
+  if (!db) return ok([])
+  try {
+    const out = [], r = db.transaction(ST, 'readonly').objectStore(ST).openCursor()
+    r.onsuccess = () => { const c = r.result; if (c) { out.push([c.key, c.value]); c.continue() } else ok(out) }
+    r.onerror = () => ok(out)
+  } catch (e) { ok([]) }
+})
+async function chargeStock() {
+  db = await ouvreDB()
+  for (const [k, o] of await lisDB()) if (o && typeof o.v === 'string') { mem.set(String(k), o.v); stamp.set(String(k), +o.t || 0) }
+  if (LS) for (let i = 0; i < LS.length; i++) {
+    const k = LS.key(i); if (!k || k.startsWith(TS)) continue
+    const t = +(LS.getItem(TS + k) || 0)
+    if (!mem.has(k) || t > (stamp.get(k) || 0)) { mem.set(k, LS.getItem(k)); stamp.set(k, t); if (db) enAttente.add(k) }
+  }
+  for (const t of stamp.values()) horloge = Math.max(horloge, t)
+  if (enAttente.size) planifie()
+}
+function planifie() { if (!ecriture) ecriture = Promise.resolve().then(vide) }
+async function vide() {
+  while (enAttente.size) {
+    const ks = [...enAttente]; enAttente.clear()
+    await new Promise((ok) => {
+      if (!db) return ok()
+      try {
+        const tx = db.transaction(ST, 'readwrite'), s = tx.objectStore(ST)
+        for (const k of ks) { if (mem.has(k)) s.put({ v: mem.get(k), t: stamp.get(k) }, k); else s.delete(k) }
+        tx.oncomplete = () => { echecIDB = false; ok() }
+        tx.onerror = tx.onabort = () => { echecIDB = true; alerteSauvegarde(); ok() }
+      } catch (e) { echecIDB = true; alerteSauvegarde(); ok() }
+    })
+  }
+  ecriture = null
+}
+const stock = {
+  getItem(k) { k = String(k); return mem.has(k) ? mem.get(k) : null },
+  setItem(k, v) {
+    k = String(k); v = String(v)
+    const t = horloge = Math.max(Date.now(), horloge + 1)
+    mem.set(k, v); stamp.set(k, t)
+    let copie = false
+    if (LS) try { LS.setItem(k, v); LS.setItem(TS + k, String(t)); copie = true } catch (e) { try { LS.removeItem(k); LS.removeItem(TS + k) } catch (e2) {} }
+    if (db) { enAttente.add(k); planifie() } else if (!copie) throw new Error('stockage indisponible')
+  },
+  removeItem(k) { k = String(k); mem.delete(k); stamp.delete(k); if (LS) try { LS.removeItem(k); LS.removeItem(TS + k) } catch (e) {} if (db) { enAttente.add(k); planifie() } },
+  clear() { for (const k of [...mem.keys()]) if (k !== CLE_ACCES) stock.removeItem(k) },
+  key(i) { return [...mem.keys()][i] ?? null },
+  get length() { return mem.size },
+  vide: () => ecriture || Promise.resolve(),
+}
+function alerteSauvegarde() {
+  if ($('alerteUny')) return
+  const d = document.createElement('div'); d.id = 'alerteUny'; d.setAttribute('role', 'alert')
+  d.textContent = 'La sauvegarde automatique a échoué. Exporte tes créations (Mes créations → Exporter) avant de fermer.'
+  document.body.appendChild(d); setTimeout(() => d.remove(), 12000)
+}
+window.__stockUny = stock // (tests)
+
+// ---------- accès : un code personnel par testeur ----------
+async function derive(code) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(code)), 'PBKDF2', false, ['deriveBits'])
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(SEL), iterations: ITER }, k, 512))
+  return { cle: bits.slice(0, 32), id: hex(bits.slice(32, 40)) }
+}
+async function ouvreAvec(code) {
+  if (norm(code).length < 8) return null
+  const { cle, id } = await derive(code), e = ENTREES[id]
+  if (!e) return null
+  try {
+    const kc = await crypto.subtle.importKey('raw', cle, 'AES-GCM', false, ['decrypt'])
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(e.iv) }, kc, b64(e.ct))))
+  } catch (er) { return null }
+}
+let binP = null
+const chargeBin = () => binP || (binP = fetch(BIN).then((r) => { if (!r.ok) throw new Error('fichier ' + r.status); return r.arrayBuffer() }))
+async function dechiffreAtelier(acces) {
+  const buf = new Uint8Array(await chargeBin())
+  const K = await crypto.subtle.importKey('raw', b64(acces.k), 'AES-GCM', false, ['decrypt'])
+  const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, K, buf.slice(12))
+  const flux = new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))
+  return await new Response(flux).text()
+}
+
+// ---------- fichiers (patrons PDF / SVG, créations) : sur iPad, feuille de partage (« Enregistrer dans Fichiers ») ----------
+const tactile = navigator.maxTouchPoints > 1
+async function enregistreFichier({ filename, data }) {
+  const blob = data instanceof Blob ? data : new Blob([data])
+  if (tactile && navigator.canShare) {
+    try {
+      const f = new File([blob], filename, { type: blob.type || 'application/octet-stream' })
+      if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: filename }); return }
+    } catch (e) { if (e && e.name === 'AbortError') return }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000)
+}
+
+// ---------- lancement de l'atelier ----------
+const CSS_APP = `html,body{overscroll-behavior:none}body{-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}`
+let lance = false
+async function lanceAtelier(acces) {
+  if (lance) return; lance = true
+  const msg = $('porteMsg'); if (msg) { msg.className = 'msg ok'; msg.textContent = 'Ouverture de l\'atelier…' }
+  let html
+  try { html = await dechiffreAtelier(acces) } catch (e) {
+    lance = false; montrePorte(navigator.onLine === false ? 'Hors connexion et atelier pas encore téléchargé : ouvre-le une fois avec internet.' : 'Impossible d\'ouvrir l\'atelier (' + (e.message || e) + ').')
+    return
+  }
+  const doc = new DOMParser().parseFromString(html, 'text/html'), sc = doc.querySelector('script:not([src])'), js = sc ? sc.textContent : ''
+  doc.querySelectorAll('script').forEach((s) => s.remove())
+  for (const st of doc.head.querySelectorAll('style')) { const s = document.createElement('style'); s.textContent = st.textContent; document.head.appendChild(s) }
+  const s2 = document.createElement('style'); s2.textContent = CSS_APP; document.head.appendChild(s2)
+  $('coquille').remove()
+  document.body.innerHTML = doc.body.innerHTML
+  const mq = document.querySelector('.marque b'); if (mq) mq.textContent = 'UNY atelier'
+  const m = document.querySelector('.marque'); if (m && acces.nom) { const t = document.createElement('small'); t.className = 'testeur'; t.textContent = 'test · ' + acces.nom; t.title = 'Version de test privée'; m.appendChild(t) }
+  window.claude = { use: (n) => (n === 'downloads' ? Promise.resolve({ save: enregistreFichier }) : Promise.reject(new Error('indisponible'))) }
+  window.__unyVersion = VERSION
+  // eslint-disable-next-line no-new-func
+  new Function('localStorage', js)(stock)
+  if (attente) annonceMaj(attente)
+}
+function montrePorte(texte) {
+  const p = $('porte'); if (!p) return
+  p.hidden = false
+  if (texte) { $('porteMsg').className = 'msg'; $('porteMsg').textContent = texte }
+  setTimeout(() => { if (!tactile) $('porteCode').focus() }, 50)
+}
+function preparePorte() {
+  const inp = $('porteCode'), btn = $('porteBtn'), msg = $('porteMsg')
+  inp.addEventListener('input', () => {
+    const n = norm(inp.value).slice(0, 12), f = n.replace(/(.{4})(?=.)/g, '$1-')
+    if (f !== inp.value) inp.value = f
+  })
+  $('porteForm').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    btn.disabled = true; msg.className = 'msg ok'; msg.textContent = 'Vérification…'
+    const acces = await ouvreAvec(inp.value)
+    if (!acces) { btn.disabled = false; msg.className = 'msg'; msg.textContent = 'Code non reconnu. Vérifie les lettres et les chiffres.'; return }
+    stock.setItem(CLE_ACCES, norm(inp.value))
+    await stock.vide()
+    $('porte').hidden = true
+    lanceAtelier(acces)
+  })
+}
+
+// ---------- mises à jour (service worker) ----------
+let attente = null, majDemandee = false
+function annonceMaj(reg) {
+  attente = reg
+  if (!lance || $('majUny')) return
+  const d = document.createElement('div'); d.id = 'majUny'; d.setAttribute('role', 'status')
+  d.innerHTML = '<span>Nouvelle version d\'UNY atelier</span><button type="button" class="oui">Mettre à jour</button><button type="button" class="non">Plus tard</button>'
+  d.querySelector('.non').onclick = () => d.remove()
+  d.querySelector('.oui').onclick = async () => {
+    d.querySelector('.oui').disabled = true
+    window.dispatchEvent(new Event('beforeunload')) // l'atelier enregistre la création ouverte
+    await stock.vide()
+    majDemandee = true
+    if (reg.waiting) reg.waiting.postMessage('maj'); else location.reload()
+  }
+  document.body.appendChild(d)
+}
+function enregistreSW() {
+  if (!('serviceWorker' in navigator)) return
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (majDemandee) location.reload() })
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    const pret = (w) => w && w.state === 'installed' && navigator.serviceWorker.controller
+    const suit = (w) => { if (!w) return; if (pret(w)) annonceMaj(reg); w.addEventListener('statechange', () => { if (pret(w)) annonceMaj(reg) }) }
+    if (reg.waiting && navigator.serviceWorker.controller) annonceMaj(reg)
+    reg.addEventListener('updatefound', () => suit(reg.installing))
+    const verifie = () => { if (!document.hidden && navigator.onLine !== false) reg.update().catch(() => {}) }
+    document.addEventListener('visibilitychange', verifie)
+    setInterval(verifie, 30 * 60 * 1000)
+  }).catch(() => {})
+}
+
+// ---------- démarrage ----------
+async function demarre() {
+  if (!window.crypto || !crypto.subtle || !window.DecompressionStream || !window.indexedDB) {
+    $('porte').hidden = false; $('porteForm').hidden = true
+    $('porteTexte').textContent = 'Ce navigateur est trop ancien pour UNY atelier. Sur iPad : mets à jour iPadOS (16.4 ou plus récent) et ouvre la page dans Safari.'
+    return
+  }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {})
+  await chargeStock()
+  enregistreSW()
+  preparePorte()
+  chargeBin().catch(() => {})
+  const code = stock.getItem(CLE_ACCES)
+  if (code) {
+    const acces = await ouvreAvec(code)
+    if (acces) return lanceAtelier(acces)
+    montrePorte('Ton code n\'ouvre pas cette version. Demande un nouveau code à Mano.')
+    return
+  }
+  montrePorte()
+}
+demarre()
+})()
+</script>
+</body></html>
