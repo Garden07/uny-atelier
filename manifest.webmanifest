@@ -3,7 +3,7 @@
  "short_name": "UNY atelier",
  "lang": "fr",
  "id": "./",
- "description": "Atelier de création de vêtements en 3D et patrons à vos mesures (version de test privée).",
+ "description": "Atelier de création de vêtements en 3D et patrons à vos mesures (version de test).",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
