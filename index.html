@@ -14,7 +14,7 @@
 <style id="coquille">
 html,body{height:100%;margin:0;background:#ece4d4}
 #porte{position:fixed;inset:0;display:grid;place-items:center;padding:24px;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#26231f;background:#ece4d4}
-#porte .boite{width:min(400px,100%);background:#f9f6f0;border:1px solid #d6cab4;border-radius:6px;box-shadow:0 1px 2px #0000000d,0 10px 40px #0000001a;padding:28px 26px 22px;text-align:center}
+#porte .boite{box-sizing:border-box;width:min(452px,100%);background:#f9f6f0;border:1px solid #d6cab4;border-radius:6px;box-shadow:0 1px 2px #0000000d,0 10px 40px #0000001a;padding:28px 26px 22px;text-align:center}
 #porte svg{width:110px;height:110px;display:block;margin:-10px auto 2px}
 #porte h1{font:400 34px/1.1 'EB Garamond',Georgia,serif;margin:0 0 4px}
 #porte p{margin:6px 0;color:#5c554c;font-size:13.5px}
@@ -25,9 +25,69 @@ html,body{height:100%;margin:0;background:#ece4d4}
 #porte .pied a{color:inherit}
 </style>
 <style id="enveloppe">
-#majUny{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:10px;align-items:center;background:#26231f;color:#fff;padding:10px 12px 10px 16px;border-radius:5px;box-shadow:0 10px 30px #0004;font:14px/1.3 system-ui,-apple-system,sans-serif;max-width:calc(100vw - 24px)}
-#majUny button{font:600 14px/1 system-ui,-apple-system,sans-serif;border:0;border-radius:8px;padding:9px 12px;cursor:pointer}
-#majUny .oui{background:#fff;color:#26231f}#majUny .non{background:transparent;color:#cfd3da}
+/* bandeaux en bas d'écran (mise à jour, rappel de sauvegarde) et petit message */
+.bandeauUny{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;display:flex;gap:10px;align-items:center;background:#26231f;color:#fff;padding:10px 12px 10px 16px;border-radius:5px;box-shadow:0 10px 30px #0004;font:14px/1.3 system-ui,-apple-system,sans-serif;width:max-content;max-width:calc(100vw - 24px)}
+.bandeauUny button{font:600 14px/1.1 system-ui,-apple-system,sans-serif;border:0;border-radius:5px;padding:0 13px;min-height:44px;cursor:pointer;white-space:nowrap}
+.bandeauUny .oui,.bandeauUny .oui:hover{background:#fff;color:#26231f}.bandeauUny .non,.bandeauUny .non:hover{background:transparent;color:#d9d3c8}
+#majUny{z-index:50} /* la mise à jour reste accessible par-dessus une fenêtre (écran de secours) ; les rappels passent dessous */
+#infoUny{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:#26231f;color:#f9f6f0;padding:11px 18px;border-radius:5px;font:14.5px/1.35 var(--sans,system-ui),sans-serif;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px #0004}
+
+/* fenêtres de l'appli (sauvegarde, reprise, avis), dans le style de l'atelier */
+.fenUny{position:fixed;inset:0;z-index:48;background:#26231f66;display:grid;place-items:center;padding:16px;font:15px/1.5 var(--sans,system-ui),-apple-system,sans-serif;color:#26231f;text-align:left}
+.fenUny *{box-sizing:border-box}.fenUny [hidden]{display:none!important}
+.fenUny .boite{background:#f9f6f0;border:1px solid #d6cab4;border-radius:6px;box-shadow:0 20px 60px #1d17104d;width:min(600px,100%);max-height:min(88vh,calc(100% - 8px));display:flex;flex-direction:column}
+.fenUny .tb{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 24px;border-bottom:1px solid #e2d8c6}
+.fenUny .tb h2{margin:0;flex:1;font:400 28px/1.15 var(--serif,Georgia),serif;color:#2e2b27}
+.fenUny .fermer{border:0;background:none;width:44px;height:44px;padding:0;font-size:18px;color:#5c554c;cursor:pointer}
+.fenUny .cb{padding:18px 24px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.fenUny .pied{padding:14px 24px;border-top:1px solid #e2d8c6;display:flex;flex-direction:column;gap:8px}
+.fenUny p{margin:0 0 12px}.fenUny p:last-child{margin-bottom:0}
+.fenUny .mini{font-size:13px;color:#5c554c}
+.fenUny h3{font:600 14.5px/1.3 var(--sans,system-ui),sans-serif;text-transform:none;letter-spacing:0;color:#26231f;margin:22px 0 6px}
+.fenUny button.gros{font:600 15.5px/1.2 var(--sans,system-ui),sans-serif;min-height:50px;padding:10px 18px;border-radius:5px;border:1px solid #b9ad97;background:#f9f6f0;color:#26231f;cursor:pointer;width:100%}
+.fenUny button.gros.prim{background:#26231f;border-color:#26231f;color:#f9f6f0}.fenUny button:disabled{opacity:.45;cursor:default}
+.fenUny .deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fenUny .etatSauve{display:flex;align-items:baseline;gap:8px;margin:0 0 16px;padding:0 0 0 12px;border-left:2px solid #d6cab4;color:#5c554c;font-size:14px}
+.fenUny .etatSauve.jamais{border-color:#a3302a}
+.fenUny ul.copies{list-style:none;margin:4px 0 0;padding:0;border-top:1px solid #e2d8c6}
+.fenUny ul.copies li{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e2d8c6;padding:4px 0}
+.fenUny ul.copies li span{flex:1;min-width:0}.fenUny ul.copies small{display:block;font-size:12.5px;color:#5c554c;line-height:1.35}
+.fenUny ul.copies button{font:600 14px/1 var(--sans,system-ui),sans-serif;min-height:44px;padding:0 14px;border:1px solid #b9ad97;border-radius:5px;background:#f9f6f0;color:#26231f;cursor:pointer}
+.fenUny .lot{border-top:1px solid #e2d8c6}
+.fenUny .une{display:flex;align-items:center;gap:14px;border-bottom:1px solid #e2d8c6;padding:8px 0;cursor:pointer;min-height:64px}
+.fenUny .une input{width:22px;height:22px;margin:0;flex:none;accent-color:#26231f}
+.fenUny .une .img{width:44px;height:55px;flex:none;border-radius:3px;background:#ece4d4 center/cover no-repeat}
+.fenUny .une b{display:block;font-weight:600;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}.fenUny .une small{color:#5c554c;font-size:13px}
+.fenUny .choix{display:flex;border:1px solid #b9ad97;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.fenUny .choix button{flex:1;border:0;border-radius:0;background:#f9f6f0;color:#26231f;font:500 15px/1.2 var(--sans,system-ui),sans-serif;min-height:46px;padding:6px;cursor:pointer}
+.fenUny .choix button+button{border-left:1px solid #b9ad97}.fenUny .choix button[aria-pressed=true]{background:#26231f;color:#f9f6f0}
+.fenUny textarea,.fenUny input[type=text]{display:block;width:100%;font:16px/1.45 var(--sans,system-ui),sans-serif;color:#26231f;background:#fffdf8;border:1px solid #b9ad97;border-radius:5px;padding:11px 13px;-webkit-user-select:text;user-select:text}
+.fenUny textarea{min-height:132px;resize:vertical}
+.fenUny .champ{display:block;margin:14px 0;font-size:14px;color:#5c554c}.fenUny .champ input{margin-top:5px}
+.fenUny .coche{display:flex;gap:11px;align-items:center;min-height:44px;font-size:14px;cursor:pointer}.fenUny .coche input{width:22px;height:22px;margin:0;flex:none;accent-color:#26231f}
+.fenUny textarea:focus-visible,.fenUny input:focus-visible,.fenUny button:focus-visible{outline:2px solid #a3302a;outline-offset:2px}
+
+/* ajouts dans les fenêtres de l'atelier */
+.blocUny{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:4px 0 4px 14px;border-left:2px solid #d6cab4;font-size:13.5px;line-height:1.45;color:#5c554c}
+.blocUny.jamais{border-color:#a3302a}.blocUny span{flex:1;min-width:0}.blocUny b{color:#26231f;font-weight:600}.blocUny button{min-height:44px;font-weight:600;white-space:nowrap}
+.basUny{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #e2d8c6;font-size:12.5px;color:#5c554c}
+.basUny button{min-height:44px}.basUny small{flex-basis:100%;font-size:12.5px}.basUny a{color:inherit}
+@media(max-width:760px){#avisUny{display:none}.fenUny{padding:8px}.fenUny .cb{padding:16px 16px 18px}.fenUny .pied{padding:12px 16px}.fenUny .tb{padding-left:16px}.fenUny .deux{grid-template-columns:1fr}.blocUny{flex-wrap:wrap}.bandeauUny{flex-wrap:wrap}}
+
+/* installer l'appli (Safari) : trois gestes */
+#porte .installe{text-align:left;color:#26231f}
+#porte .installe ol{list-style:none;margin:16px 0 18px;padding:0;border-top:1px solid #e2d8c6}
+#porte .installe li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #e2d8c6;font-size:15px;line-height:1.4}
+#porte .installe li svg{width:34px;height:34px;margin:0;flex:none;color:#a3302a;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#porte .installe li small{display:block;color:#5c554c;font-size:13px}
+#porte .installe p{font-size:14.5px;color:#26231f;margin:10px 0}
+#porte .installe .deja{border-left:2px solid #a3302a;padding-left:12px}
+#porte .installe p.deja2{font-size:13px;color:#5c554c;text-align:center;margin:12px 0 0}
+#porte .installe button{width:100%;margin-top:8px;font-size:15.5px}
+#porte button.sobre{background:none;color:#26231f;border:1px solid #b9ad97}
+#porte .boite.large{width:min(500px,100%);max-height:calc(100vh - 32px);overflow-y:auto}
+#porte .boite.large>svg{width:84px;height:84px}
+
 #alerteUny{position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:60;background:#a3302a;color:#fff;padding:10px 14px;border-radius:10px;font:13.5px/1.35 system-ui,-apple-system,sans-serif;text-align:center}
 </style>
 </head><body>
@@ -36,12 +96,13 @@ html,body{height:100%;margin:0;background:#ece4d4}
 <h1>UNY atelier</h1>
 <p id="porteTexte" role="status">Ouverture de l'atelier…</p>
 <button id="porteBtn" type="button" hidden>Réessayer</button>
+<div id="porteAutres" hidden><button id="porteSauve" type="button" class="sobre">Sauvegarder mes créations</button> <button id="porteAvis" type="button" class="sobre">Prévenir Mano</button></div>
 <p class="pied">version 20261224 · <a href="LICENCES.txt" target="_blank" rel="noopener">licences</a></p>
 </div></div>
 <script>
 (() => {
 'use strict'
-const VERSION = '20261224-1814-d01fb9', BIN = 'atelier.bbfad08904.bin'
+const VERSION = '20261224-1930-dc04b0', BIN = 'atelier.bbfad08904.bin'
 const $ = (id) => document.getElementById(id)
 const LS = (() => { try { const s = window.localStorage; s.getItem('x'); return s } catch (e) { return null } })()
 
@@ -49,7 +110,7 @@ const LS = (() => { try { const s = window.localStorage; s.getItem('x'); return 
 // L'atelier lit et écrit « localStorage » ; ici, ce nom désigne l'objet stock ci-dessous (passé en paramètre au code de
 // l'atelier). Chaque écriture est datée : au démarrage, on garde la copie la plus récente des deux.
 const DB = 'uny-atelier', ST = 'kv', TS = 'uny-t:'
-const CLE_ACCES = 'uny-acces' // ancien code d'accès (versions jusqu'au 24/12/2026) : plus lu, laissé où il est
+// (les clés « uny-… » sont celles de l'enveloppe, les autres celles de l'atelier ; « uny-acces » : ancien code, plus lu)
 let db = null, echecIDB = false, horloge = 0
 const mem = new Map(), stamp = new Map(), enAttente = new Set()
 let ecriture = null
@@ -68,13 +129,15 @@ const lisDB = () => new Promise((ok) => {
     r.onerror = () => ok(out)
   } catch (e) { ok([]) }
 })
+let autreExemplaire = '' // créations : l'exemplaire le moins récent des deux, au cas où l'autre serait illisible
 async function chargeStock() {
   db = await ouvreDB()
   for (const [k, o] of await lisDB()) if (o && typeof o.v === 'string') { mem.set(String(k), o.v); stamp.set(String(k), +o.t || 0) }
   if (LS) for (let i = 0; i < LS.length; i++) {
     const k = LS.key(i); if (!k || k.startsWith(TS)) continue
-    const t = +(LS.getItem(TS + k) || 0)
-    if (!mem.has(k) || t > (stamp.get(k) || 0)) { mem.set(k, LS.getItem(k)); stamp.set(k, t); if (db) enAttente.add(k) }
+    const t = +(LS.getItem(TS + k) || 0), recent = !mem.has(k) || t > (stamp.get(k) || 0)
+    if (k === CLE_BASE) autreExemplaire = (recent ? mem.get(k) : LS.getItem(k)) || ''
+    if (recent) { mem.set(k, LS.getItem(k)); stamp.set(k, t); if (db) enAttente.add(k) }
   }
   for (const t of stamp.values()) horloge = Math.max(horloge, t)
   if (enAttente.size) planifie()
@@ -118,12 +181,13 @@ function alerteSauvegarde() {
   document.body.appendChild(d); setTimeout(() => d.remove(), 12000)
 }
 window.__stockUny = stock // (tests)
+window.__servicesUny = { rappelle: () => rappelle(), copies: () => lisCopies(), sauvegarde: () => texteSauvegarde(), trie: (p) => trie(p), ouvre: (t) => ouvreFichier(t), fenetre: () => fenetreSauvegarde(), avis: () => fenetreAvis() } // (tests)
 
-// ---------- copie de sécurité à chaque changement de version ----------
-// L'atelier complète et réenregistre les créations dès son ouverture. Avant de lancer une version nouvelle pour cet
-// appareil, on met donc de côté les données telles que la version d'avant les a laissées : base séparée « uny-copies »,
-// jamais touchée par l'atelier ni par les anciennes versions. Les 5 dernières copies sont gardées.
-const CLE_VERSION = 'uny-version', COPIES = 5
+// ---------- copies de sécurité : à chaque changement de version, et chaque semaine si quelque chose a changé ----------
+// L'atelier complète et réenregistre les créations dès son ouverture. Avant de le lancer, on met donc de côté les données
+// telles que la dernière fois les a laissées : base séparée « uny-copies », jamais touchée par l'atelier ni par les
+// anciennes versions ({ date, motif, de, vers, donnees } ; sans motif = avant une mise à jour, versions du 24/12).
+const CLE_VERSION = 'uny-version', CLE_COPIE = 'uny-copie', GARDE = { maj: 4, semaine: 4, abime: 2 }
 const ouvreCopies = (v) => new Promise((ok) => {
   try {
     const r = indexedDB.open('uny-copies', v) // v absent : version actuelle de la base (1 si elle est neuve)
@@ -135,25 +199,46 @@ const ouvreCopies = (v) => new Promise((ok) => {
     r.onerror = () => ok(null); r.onblocked = () => ok(null)
   } catch (e) { ok(null) }
 })
-async function copieAvantVersion() {
-  const avant = stock.getItem(CLE_VERSION)
-  if (avant === VERSION) return
-  const donnees = {}
-  for (const [k, v] of mem) if (k !== CLE_ACCES && k !== CLE_VERSION) donnees[k] = v
-  if (Object.keys(donnees).length) {
-    const d = await ouvreCopies()
-    const faite = d && await new Promise((ok) => {
-      try {
-        const tx = d.transaction('copies', 'readwrite'), s = tx.objectStore('copies')
-        s.put({ date: Date.now(), de: avant || 'avant le 24/12/2026', vers: VERSION, donnees })
-        const q = s.getAllKeys(); q.onsuccess = () => { for (const k of q.result.slice(0, -COPIES)) s.delete(k) }
-        tx.oncomplete = () => ok(true); tx.onerror = tx.onabort = () => ok(false)
-      } catch (e) { ok(false) }
-    })
-    if (d) d.close()
-    if (!faite) return // pas de copie : on ouvre quand même, et on réessaiera à la prochaine ouverture
+const toutesCopies = (s) => new Promise((ok) => { const q = s.getAll(); q.onsuccess = () => ok(q.result.map((c) => ({ ...c, motif: c.motif || 'maj' }))); q.onerror = () => ok([]) })
+async function ajouteCopie(motif, donnees, de) {
+  const d = await ouvreCopies(); if (!d) return false
+  const faite = await new Promise((ok) => {
+    try {
+      const tx = d.transaction('copies', 'readwrite'), s = tx.objectStore('copies')
+      s.put({ date: Date.now(), motif, de: de || VERSION, vers: VERSION, donnees })
+      toutesCopies(s).then((L) => { for (const m in GARDE) for (const c of L.filter((x) => x.motif === m).slice(0, -GARDE[m])) s.delete(c.date) })
+      tx.oncomplete = () => ok(true); tx.onerror = tx.onabort = () => ok(false)
+    } catch (e) { ok(false) }
+  })
+  d.close(); return faite
+}
+const lisBaseTexte = (t) => { try { const b = JSON.parse(t); return b && b.projets && typeof b.projets === 'object' ? b : null } catch (e) { return null } }
+async function lisCopies() { // les copies qu'on sait relire, la plus récente d'abord
+  const d = await ouvreCopies(); if (!d) return []
+  const L = await toutesCopies(d.transaction('copies', 'readonly').objectStore('copies')); d.close()
+  return L.reverse().map((c) => { const texte = (c.donnees || {})[CLE_BASE] || '', b = lisBaseTexte(texte); return b && { date: c.date, motif: c.motif, texte, projets: b.projets, nb: Object.keys(b.projets).length } }).filter((c) => c && c.nb)
+}
+// Données illisibles : l'atelier repartirait d'une création neuve et l'enregistrerait par-dessus. On les met de côté, puis
+// on reprend l'autre exemplaire (localStorage ou IndexedDB), sinon la dernière copie. Rend le message à montrer.
+async function repare() {
+  const brut = stock.getItem(CLE_BASE); if (brut === null || lisBaseTexte(brut)) return ''
+  await ajouteCopie('abime', { [CLE_BASE]: brut })
+  const c = lisBaseTexte(autreExemplaire) ? { texte: autreExemplaire } : (await lisCopies())[0]
+  if (!c) return ''
+  stock.setItem(CLE_BASE, c.texte)
+  return c.date ? 'Tes créations étaient abîmées : la copie du ' + jourHeure(c.date) + ' a été reprise.' : ''
+}
+async function copieDeSecurite() {
+  const avant = stock.getItem(CLE_VERSION), maj = avant !== VERSION, base = lisBaseTexte(stock.getItem(CLE_BASE)), der = lisJ(CLE_COPIE, {})
+  if (base && (maj || Date.now() - (der.date || 0) > 7 * JOUR)) {
+    const e = empreinte(base.projets), donnees = {}
+    if (maj || e !== der.empreinte) {
+      for (const [k, v] of mem) if (!k.startsWith('uny-')) donnees[k] = v
+      if (!await ajouteCopie(maj ? 'maj' : 'semaine', donnees, avant || 'avant le 24/12/2026')) return // pas de copie : on ouvre quand même, et on réessaiera à la prochaine ouverture
+    }
+    ecrisJ(CLE_COPIE, { date: Date.now(), empreinte: e })
   }
-  stock.setItem(CLE_VERSION, VERSION)
+  if (maj) stock.setItem(CLE_VERSION, VERSION)
 }
 
 // ---------- l'atelier (un seul fichier, compressé) ----------
@@ -171,12 +256,345 @@ async function enregistreFichier({ filename, data }) {
   if (tactile && navigator.canShare) {
     try {
       const f = new File([blob], filename, { type: blob.type || 'application/octet-stream' })
-      if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: filename }); return }
-    } catch (e) { if (e && e.name === 'AbortError') return }
+      if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: filename }); return true }
+    } catch (e) { if (e && e.name === 'AbortError') return false } // feuille de partage refermée sans rien choisir
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000)
+  return true
 }
+
+// ===== Sauvegarde, installation, avis (séance 9) =====
+// Inséré dans la coquille par build_app.py, dans la même fonction : stock, VERSION, enregistreFichier… sont accessibles.
+// Rien ici ne modifie l'atelier : on lit ses créations par window.__app, on complète ses fenêtres « Mes créations » et « Aide ».
+const CLE_BASE = 'atelier-v1', CLE_SAUVE = 'uny-sauvegarde', CLE_RETOURS = 'uny-retours', CLE_PRENOM = 'uny-prenom', CLE_INSTALLE = 'uny-installer'
+const JOUR = 86400000
+const RETOUR = {"url": "https://docs.google.com/forms/d/e/1FAIpQLSdxFX2sTGwinYKrH0G66hBiNVz331jyfdWb40mSxXICYvz4cA/formResponse", "champ": "entry.788206966"} // formulaire des avis { url, champ }, ou null : bouton et page cachés
+const UA = navigator.userAgent
+const iPhone = /iPhone|iPod/.test(UA), iPad = /iPad/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), iOS = iPhone || iPad
+const installee = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches
+const cetAppareil = iPad ? 'cet iPad' : iPhone ? 'cet iPhone' : /Android/.test(UA) ? 'cet appareil' : 'cet ordinateur'
+const dansSafari = iOS && !installee()
+
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const compte = (n, mot) => n + ' ' + mot + (n > 1 ? 's' : '')
+const lisJ = (k, d) => { try { return JSON.parse(stock.getItem(k)) ?? d } catch (e) { return d } }
+const ecrisJ = (k, v) => stock.setItem(k, JSON.stringify(v))
+const jour = (t) => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+const jourHeure = (t) => jour(t) + ' à ' + new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ')
+
+// ---------- les créations ----------
+// telles que l'atelier les tient en mémoire ; s'il n'est pas ouvert, celles du stock
+function laBase() {
+  const A = window.__app
+  if (A && A.projets && A.projets.base) return A.projets.base
+  const b = lisJ(CLE_BASE, null)
+  return b && b.projets ? b : { courant: '', projets: {} }
+}
+const nbCreations = () => Object.keys(laBase().projets).length
+const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+// change dès qu'une création change (nom ou réglages), pas quand on l'ouvre
+function empreinte(projets) {
+  const s = JSON.stringify(Object.keys(projets).sort().map((i) => [i, projets[i].nom, projets[i].etat]))
+  let a = 0xdeadbeef, b = 0x41c6ce57
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677) }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909)
+  return (b >>> 0).toString(36) + (a >>> 0).toString(36)
+}
+
+// ---------- sauvegarder : un seul fichier avec toutes les créations ----------
+function texteSauvegarde() {
+  if (window.__app) window.dispatchEvent(new Event('beforeunload')) // l'atelier enregistre d'abord la création ouverte
+  const b = laBase()
+  return JSON.stringify({ format: 'uny-atelier-sauvegarde', version: 1, date: new Date().toISOString(), app: VERSION, base: { courant: b.courant, projets: b.projets } })
+}
+async function sauvegarde() {
+  const d = new Date(), p2 = (n) => String(n).padStart(2, '0')
+  const nom = `UNY atelier sauvegarde ${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())} ${p2(d.getHours())}h${p2(d.getMinutes())}.json`
+  // sur iPad, la feuille de partage exige d'être appelée dans le geste même : rien d'asynchrone avant
+  const fait = await enregistreFichier({ filename: nom, data: new Blob([texteSauvegarde()], { type: 'application/json' }) })
+  if (fait) { ecrisJ(CLE_SAUVE, { ...lisJ(CLE_SAUVE, {}), derniere: Date.now(), empreinte: empreinte(laBase().projets) }); const r = $('rappelUny'); if (r) r.remove() }
+  return fait
+}
+
+// ---------- restaurer : on ajoute ce qui manque, on ne remplace et n'efface jamais rien ----------
+// Ce qui vient d'un fichier est nettoyé avant d'entrer dans l'atelier : valeurs simples seulement, ni balise ni guillemet.
+function propre(x, p = 0) {
+  if (x === null || typeof x === 'boolean' || (typeof x === 'number' && isFinite(x))) return x
+  if (typeof x === 'string') return x.length <= 80 && !/[<>"'`\\]/.test(x) ? x : undefined
+  if (typeof x !== 'object' || p > 6) return undefined
+  if (Array.isArray(x)) return x.slice(0, 200).map((v) => propre(v, p + 1)).filter((v) => v !== undefined)
+  const o = {}
+  for (const [k, v] of Object.entries(x)) { if (!/^[\w-]{1,40}$/.test(k) || k === '__proto__') continue; const w = propre(v, p + 1); if (w !== undefined) o[k] = w }
+  return o
+}
+function projetPropre(p) {
+  if (!p || typeof p !== 'object' || !p.etat || typeof p.etat !== 'object') return null
+  const v = p.vignette
+  return { nom: String(p.nom || 'Sans nom').trim().slice(0, 60) || 'Sans nom', maj: +p.maj || Date.now(), vignette: typeof v === 'string' && v.length < 400000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '', etat: propre(p.etat) }
+}
+const estSauvegarde = (o) => !!(o && o.format === 'uny-atelier-sauvegarde' && o.base && o.base.projets && typeof o.base.projets === 'object')
+function lisSauvegarde(texte) {
+  let o; try { o = JSON.parse(texte) } catch (e) { throw new Error('Ce fichier est illisible.') }
+  const date = Date.parse((o && o.date) || '') || Date.now()
+  if (estSauvegarde(o)) return { date, projets: o.base.projets }
+  if (o && o.format === 'atelier-creation' && o.etat) return { date, projets: { [nouvelId()]: { nom: o.nom || 'Création importée', maj: date, etat: o.etat } } } // une création seule
+  throw new Error('Ce fichier ne vient pas d\'UNY atelier.')
+}
+const egal = (a, b) => a === b || (!!a && !!b && typeof a === 'object' && typeof b === 'object' && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => egal(a[k], b[k])))
+function trie(projets) {
+  const B = laBase().projets, norme = window.__app ? window.__app.normalise : (e) => e
+  const ici = Object.entries(B).map(([i, p]) => ({ i, nom: p.nom, etat: norme(p.etat) }))
+  const t = { absentes: [], differentes: [], pareilles: 0, illisibles: 0 }
+  for (const [id0, p0] of Object.entries(projets)) {
+    const p = projetPropre(p0); let etat
+    try { etat = p && norme(p.etat) } catch (e) { etat = null }
+    if (!etat) { t.illisibles++; continue }
+    const id = /^[a-z0-9]{4,40}$/i.test(id0) ? id0 : nouvelId()
+    if (ici.some((q) => (q.i === id || q.nom === p.nom) && egal(q.etat, etat))) t.pareilles++
+    else (B[id] ? t.differentes : t.absentes).push({ id, p: { ...p, etat } })
+  }
+  return t
+}
+function reprend(liste, quand) {
+  const A = window.__app, b = laBase(), noms = new Set(Object.values(b.projets).map((p) => p.nom))
+  for (const { id, p } of liste) {
+    let cle = id, nom = p.nom
+    if (b.projets[cle]) { cle = nouvelId(); nom = `${nom.slice(0, 44)} (${jour(quand)})` }
+    for (let i = 2, n0 = nom; noms.has(nom); i++) nom = `${n0.slice(0, 54)} (${i})`
+    noms.add(nom); b.projets[cle] = { ...p, nom }
+  }
+  if (!b.projets[b.courant]) b.courant = Object.keys(b.projets)[0]
+  if (A) A.projets.renomme(b.projets[b.courant].nom) // enregistre tout et met l'interface à jour
+  else stock.setItem(CLE_BASE, JSON.stringify(b))
+  return stock.vide()
+}
+
+// ---------- fenêtres ----------
+let texteSecours = '' // l'atelier n'a pas pu s'ouvrir : fermer une fenêtre ramène à l'écran de secours
+function ouvreFen(titre, corps, pied = '') {
+  retireFen()
+  const f = document.createElement('div'), avant = document.activeElement; f.className = 'fenUny'; f.id = 'fenUny'
+  f.innerHTML = `<div class="boite" role="dialog" aria-modal="true" aria-labelledby="fenUnyTitre"><div class="tb"><h2 id="fenUnyTitre">${esc(titre)}</h2><button type="button" class="fermer" aria-label="Fermer">✕</button></div><div class="cb">${corps}</div>${pied ? `<div class="pied">${pied}</div>` : ''}</div>`
+  f.__avant = avant
+  f.addEventListener('click', (e) => { if (e.target === f || e.target.closest('.fermer')) fermeFen() })
+  f.addEventListener('keydown', (e) => { // rien ne passe aux raccourcis de l'atelier ; Tab reste dans la fenêtre
+    e.stopPropagation()
+    if (e.key === 'Escape') return fermeFen()
+    if (e.key !== 'Tab') return
+    const L = [...f.querySelectorAll('button,input,textarea,a[href]')].filter((x) => !x.disabled && x.offsetParent), i = L.indexOf(document.activeElement)
+    if (e.shiftKey && i <= 0) { e.preventDefault(); L[L.length - 1].focus() } else if (!e.shiftKey && i === L.length - 1) { e.preventDefault(); L[0].focus() }
+  })
+  document.body.appendChild(f); f.querySelector('.fermer').focus({ preventScroll: true })
+  return f
+}
+function retireFen() { const f = $('fenUny'); if (!f) return; f.remove(); if (f.__avant && f.__avant.isConnected) f.__avant.focus({ preventScroll: true }) }
+function fermeFen() { retireFen(); if (texteSecours) ecranSecours(texteSecours) }
+let minutInfo = null
+function info(texte) {
+  let d = $('infoUny'); if (!d) { d = document.createElement('div'); d.id = 'infoUny'; d.setAttribute('role', 'status'); document.body.appendChild(d) }
+  d.textContent = texte; clearTimeout(minutInfo); minutInfo = setTimeout(() => d.remove(), 3500)
+}
+function bandeau(id, texte, oui, non, action, refus) {
+  if ($(id)) return
+  const d = document.createElement('div'); d.id = id; d.className = 'bandeauUny'; d.setAttribute('role', 'status')
+  d.innerHTML = `<span>${esc(texte)}</span><button type="button" class="oui">${esc(oui)}</button><button type="button" class="non">${esc(non)}</button>`
+  d.querySelector('.non').onclick = () => { d.remove(); if (refus) refus() }
+  d.querySelector('.oui').onclick = () => action(d)
+  document.body.appendChild(d)
+}
+
+// ---------- fenêtre « Sauvegarder » ----------
+function motSauvegarde() {
+  const s = lisJ(CLE_SAUVE, {})
+  return s.derniere ? { jamais: false, texte: 'Dernière sauvegarde : ' + jourHeure(s.derniere) + (s.empreinte === empreinte(laBase().projets) ? ', à jour.' : '. Tu as changé des choses depuis.') } : { jamais: true, texte: 'Pas encore de sauvegarde.' }
+}
+async function fenetreSauvegarde() {
+  const n = nbCreations(), m = motSauvegarde(), copies = await lisCopies()
+  const f = ouvreFen('Sauvegarder', `
+    <p>Tes créations sont gardées sur ${cetAppareil} seulement. Enregistre-les de temps en temps ${iOS ? 'dans <b>Fichiers</b> ou <b>iCloud Drive</b>' : 'ailleurs'} : un seul fichier les contient toutes.</p>
+    <p class="etatSauve${m.jamais ? ' jamais' : ''}">${esc(m.texte)}</p>
+    <div class="deux"><button type="button" class="gros prim" data-u="sauve"${n ? '' : ' disabled'}>Sauvegarder ${n > 1 ? 'mes ' + n + ' créations' : 'ma création'}</button><button type="button" class="gros" data-u="restaure">Restaurer…</button></div>
+    <h3>Copies automatiques</h3>
+    ${copies.length ? `<p class="mini">Faites toutes seules, à chaque mise à jour et chaque semaine. Elles restent sur ${cetAppareil}.</p><ul class="copies">${copies.map((c, i) => `<li><span>${esc(jourHeure(c.date))}<small>${compte(c.nb, 'création')}${c.motif === 'maj' ? ', avant une mise à jour' : ''}</small></span><button type="button" data-copie="${i}">Voir</button></li>`).join('')}</ul>` : '<p class="mini">La première se fera toute seule d\'ici quelques jours.</p>'}
+    <input type="file" accept=".json,application/json" hidden>`)
+  const choix = f.querySelector('input[type=file]')
+  f.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-u],[data-copie]'); if (!b) return
+    if (b.dataset.u === 'restaure') return choix.click()
+    if (b.dataset.copie) { const c = copies[+b.dataset.copie]; return fenetreReprise('Copie automatique du ' + jourHeure(c.date), c.date, c.projets) }
+    const fait = await sauvegarde(); if (!fait || !$('fenUny')) return
+    const m2 = motSauvegarde(), p = f.querySelector('.etatSauve'); p.className = 'etatSauve'; p.textContent = m2.texte; info('Sauvegarde enregistrée')
+  })
+  choix.addEventListener('change', async () => { const x = choix.files[0]; choix.value = ''; if (x) ouvreFichier(await x.text()) })
+}
+function ouvreFichier(texte) {
+  try { const s = lisSauvegarde(texte); fenetreReprise('Sauvegarde du ' + jourHeure(s.date), s.date, s.projets) } catch (e) { info(e.message) }
+}
+function fenetreReprise(source, quand, projets) {
+  const t = trie(projets), tout = [...t.absentes, ...t.differentes]
+  const nomModele = (id) => { const M = window.__app && window.__app.MODELES.find((m) => m.id === id); return M ? M.nom : '' }
+  const ligne = (x, i) => `<label class="une"><input type="checkbox" data-i="${i}"${i < t.absentes.length ? ' checked' : ''}><span class="img"${x.p.vignette ? ` style="background-image:url(${x.p.vignette})"` : ''}></span><span><b>${esc(x.p.nom)}</b><small>${esc([nomModele(x.p.etat.modele), x.p.etat.taille ? Math.round(x.p.etat.taille) + ' cm' : '', jour(x.p.maj)].filter(Boolean).join(' · '))}</small></span></label>`
+  const dejaLa = t.pareilles ? `<p class="mini">${t.pareilles > 1 ? t.pareilles + ' créations sont déjà là, à l\'identique.' : '1 création est déjà là, à l\'identique.'}</p>` : ''
+  const abimees = t.illisibles ? `<p class="mini">${compte(t.illisibles, 'création')} illisible${t.illisibles > 1 ? 's' : ''}, laissée${t.illisibles > 1 ? 's' : ''} de côté.</p>` : ''
+  if (!tout.length) { ouvreFen('Reprendre', `<p>${esc(source)}</p><p><b>Tout est déjà là</b>, il n'y a rien à reprendre.</p>${abimees}`); return }
+  const f = ouvreFen('Reprendre', `<p>${esc(source)}</p>${dejaLa}${abimees}
+    ${t.absentes.length ? `<h3>Pas sur ${cetAppareil}</h3><div class="lot">${t.absentes.map((x, i) => ligne(x, i)).join('')}</div>` : ''}
+    ${t.differentes.length ? `<h3>Différentes de celles d'ici</h3><p class="mini">Coche celles que tu veux retrouver comme avant. Elles s'ajoutent à côté, avec la date dans leur nom.</p><div class="lot">${t.differentes.map((x, i) => ligne(x, i + t.absentes.length)).join('')}</div>` : ''}`,
+  '<button type="button" class="gros prim" data-u="ajoute"></button><p class="mini">Rien n\'est remplacé ni effacé.</p>')
+  const b = f.querySelector('[data-u=ajoute]'), coches = () => [...f.querySelectorAll('.une input:checked')].map((c) => tout[+c.dataset.i])
+  const maj = () => { const n = coches().length; b.disabled = !n; b.textContent = n ? 'Ajouter ' + compte(n, 'création') : 'Coche ce que tu veux ajouter' }
+  f.addEventListener('change', maj); maj()
+  b.addEventListener('click', async () => {
+    const L = coches(); b.disabled = true
+    await reprend(L, quand); fermeFen(); info(compte(L.length, 'création') + ' ajoutée' + (L.length > 1 ? 's' : ''))
+    if (window.__app && $('projetBtn')) $('projetBtn').click() // montre la liste des créations
+  })
+}
+
+// ---------- rappel de temps en temps ----------
+// 14 jours après la dernière sauvegarde (3 dans Safari, qui efface les données au bout de 7 jours sans visite), seulement si
+// quelque chose a changé depuis, jamais les premiers jours ; « Plus tard » = tranquille une semaine.
+function notePremiere(vierge) { // date de première utilisation ; vierge : rien n'existait avant, la création d'origine ne compte pas
+  const s = lisJ(CLE_SAUVE, {}); if (!s.premiere) ecrisJ(CLE_SAUVE, { ...s, premiere: Date.now(), neuf: vierge ? empreinte(laBase().projets) : '' })
+}
+function rappelle() {
+  const s = lisJ(CLE_SAUVE, {}), t = Date.now(), e = empreinte(laBase().projets), g = $('guide')
+  if (g && !g.hidden) return setTimeout(rappelle, 30000)
+  const delai = (dansSafari ? 3 : 14) * JOUR, debut = 3 * JOUR
+  if (!s.premiere || t - s.premiere < debut || t - (s.derniere || 0) < delai || t - (s.rappel || 0) < 7 * JOUR) return
+  if (e === (s.empreinte || s.neuf) || $('majUny')) return
+  const n = nbCreations()
+  bandeau('rappelUny', `${n > 1 ? 'Tes ' + n + ' créations ne sont gardées' : 'Ta création n\'est gardée'} que sur ${cetAppareil}.`, 'Sauvegarder', 'Plus tard',
+    async (d) => { if (await sauvegarde()) { d.remove(); info('Sauvegarde enregistrée') } },
+    () => ecrisJ(CLE_SAUVE, { ...lisJ(CLE_SAUVE, {}), rappel: Date.now() }))
+}
+
+// ---------- « Donner mon avis » : bug, avis ou idée ----------
+// Un message par ligne dans le formulaire de Mano. Sans réseau, il attend dans le stock et part à la prochaine occasion.
+const TYPES = { bug: ['Un bug', 'Qu\'est-ce qui s\'est passé ? Que faisais-tu juste avant ?'], avis: ['Un avis', 'Ce qui te plaît, ce qui te gêne…'], idee: ['Une idée', 'Ce que tu aimerais pouvoir faire…'] }
+function reglagesOuverts() { // les réglages de la création ouverte, sans ce qui est resté d'origine
+  const A = window.__app; if (!A || !A.etat) return ''
+  const e = A.etat, M = A.modeleCourant(), J = JSON.stringify, diff = (o, d) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => J(v) !== J((d || {})[k])))
+  return J({ modele: e.modele, taille: e.taille, genre: e.genre, corps: diff(e.corps[e.genre], A.etatNeuf().corps[e.genre]), reglages: diff(e.reglages[e.modele], M.module.DEFAUT), modules: diff(e.modules[e.modele], M.module.MODULES0), tissu: e.tissu, motif: e.motif, marge: e.marge, anim: e.anim, etape: A.prefs.etape, mode: A.prefs.mode })
+}
+let envoi = null
+const envoieRetours = () => envoi || (envoi = (async () => {
+  if (!RETOUR) return false
+  for (let file = lisJ(CLE_RETOURS, []); file.length; file = lisJ(CLE_RETOURS, [])) {
+    // Google ne répond rien de lisible à une autre page : si la requête part sans erreur de réseau, le message est arrivé
+    try { await fetch(RETOUR.url, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: new URLSearchParams({ [RETOUR.champ]: file[0] }) }) } catch (e) { return false }
+    ecrisJ(CLE_RETOURS, lisJ(CLE_RETOURS, []).slice(1))
+  }
+  return true
+})().finally(() => { envoi = null }))
+function fenetreAvis() {
+  if (!RETOUR) return
+  let type = 'bug'
+  const f = ouvreFen('Donner mon avis', `
+    <div class="choix" role="group" aria-label="Type de message">${Object.entries(TYPES).map(([k, v]) => `<button type="button" data-type="${k}" aria-pressed="${k === type}">${v[0]}</button>`).join('')}</div>
+    <textarea aria-label="Ton message" maxlength="4000" placeholder="${esc(TYPES[type][1])}"></textarea>
+    <label class="champ">Ton prénom, si tu veux<input type="text" maxlength="40" autocomplete="given-name" value="${esc(stock.getItem(CLE_PRENOM) || '')}"></label>
+    ${window.__app ? '<label class="coche"><input type="checkbox" checked>Joindre les réglages de ma création ouverte (aide à retrouver un bug)</label>' : ''}`,
+  '<button type="button" class="gros prim" data-u="envoie" disabled>Envoyer</button><p class="mini">Le message part à Mano avec la version de l\'appli et le type d\'appareil.</p>')
+  const T = f.querySelector('textarea'), P = f.querySelector('.champ input'), C = f.querySelector('.coche input'), b = f.querySelector('[data-u=envoie]')
+  T.addEventListener('input', () => { b.disabled = T.value.trim().length < 3 })
+  f.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-type]'); if (!k) return
+    type = k.dataset.type; T.placeholder = TYPES[type][1]
+    for (const x of f.querySelectorAll('[data-type]')) x.setAttribute('aria-pressed', String(x === k))
+  })
+  b.addEventListener('click', async () => {
+    b.disabled = true; b.textContent = 'Envoi…'
+    const prenom = P.value.trim(), A = window.__app, L = [`${{ bug: 'BUG', avis: 'AVIS', idee: 'IDÉE' }[type]} : ${T.value.trim()}`, '', 'De : ' + (prenom || 'sans prénom'),
+      `Le ${new Date().toLocaleString('fr-FR')}, version ${VERSION}`,
+      `${iPad ? 'iPad' : iPhone ? 'iPhone' : 'Autre appareil'}, ${installee() ? 'appli installée' : 'dans le navigateur'}, écran ${innerWidth} × ${innerHeight}, ${UA}`]
+    if (C && C.checked && A) L.push(`Création ouverte : ${laBase().projets[laBase().courant].nom}`, reglagesOuverts())
+    if (prenom) stock.setItem(CLE_PRENOM, prenom)
+    ecrisJ(CLE_RETOURS, [...lisJ(CLE_RETOURS, []), L.join('\n')].slice(-20))
+    const parti = await envoieRetours()
+    fermeFen(); info(parti ? 'Merci ! Ton message est parti.' : 'Pas de connexion : ton message partira tout seul plus tard.')
+  })
+  if (!tactile) T.focus({ preventScroll: true }) // au doigt, le clavier cacherait le choix du type
+}
+
+// ---------- ajouts dans l'atelier : fenêtres « Mes créations » et « Aide », bouton « avis » ----------
+function completeAtelier() {
+  const modale = $('modale'), A = window.__app; if (!modale || !A) return
+  const complete = () => {
+    if (modale.hidden) return
+    const c = $('modCorps'), titre = $('modTitre').textContent
+    if (titre === 'Mes créations' && !c.querySelector('.blocUny')) {
+      const m = motSauvegarde(), n = nbCreations(), d = document.createElement('div'); d.className = 'blocUny' + (m.jamais ? ' jamais' : '')
+      d.innerHTML = `<span><b>${n > 1 ? n + ' créations, seulement' : '1 création, seulement'} sur ${cetAppareil}.</b> ${esc(m.texte)}</span><button type="button">Sauvegarder ou restaurer</button>`
+      d.querySelector('button').addEventListener('click', () => { $('modFerme').click(); fenetreSauvegarde() })
+      const g = c.querySelector('.projets'); if (g) c.insertBefore(d, g); else c.prepend(d)
+      const leg = [...c.querySelectorAll('.leg')].pop(); if (leg && /navigateur/.test(leg.textContent)) leg.remove() // redite du bloc
+    } else if (titre === 'Aide' && !c.querySelector('.basUny')) {
+      if (matchMedia('(pointer:coarse)').matches) { const rac = c.querySelector('table.rac'); if (rac) { if (rac.previousElementSibling) rac.previousElementSibling.remove(); rac.remove() } } // raccourcis clavier : vides et inutiles sur tablette
+      const d = document.createElement('div'); d.className = 'basUny'
+      d.innerHTML = `${RETOUR ? '<button type="button" data-u="avis">Donner mon avis</button>' : ''}<button type="button" data-u="sauve">Sauvegarder mes créations</button><small>UNY atelier, version du ${VERSION.slice(6, 8)}/${VERSION.slice(4, 6)}/${VERSION.slice(0, 4)} (${VERSION.slice(9)}) · <a href="LICENCES.txt" target="_blank" rel="noopener">licences</a></small>`
+      d.addEventListener('click', (e) => { const b = e.target.closest('[data-u]'); if (!b) return; $('modFerme').click(); if (b.dataset.u === 'avis') fenetreAvis(); else fenetreSauvegarde() })
+      c.appendChild(d)
+    }
+  }
+  new MutationObserver(complete).observe(modale, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true })
+  // « Importer… » reconnaît aussi une sauvegarde complète
+  const importe = A.projets.importe
+  A.projets.importe = (texte) => { let o = null; try { o = JSON.parse(texte) } catch (e) {} if (estSauvegarde(o)) setTimeout(() => ouvreFichier(texte)); else importe(texte) }
+  const aide = $('aideBtn')
+  if (RETOUR && aide) {
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'avisUny'; b.title = 'Signaler un bug, donner un avis ou une idée'
+    b.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.5h-8.5l-4 3.5v-3.5h-2.5z"/><path d="M8 9.2h8M8 12.3h5"/></svg><span>avis</span>'
+    b.addEventListener('click', fenetreAvis); aide.before(b)
+  }
+}
+
+// ---------- installer l'appli d'abord (iPad et iPhone, dans Safari) ----------
+// Safari et l'appli installée n'ont pas le même stockage, et Safari efface celui d'un site après 7 jours d'utilisation sans
+// visite : une création commencée dans Safari serait perdue. L'écran revient une fois par jour tant qu'on reste dans Safari.
+const ICONE = {
+  partage: '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M11.5 13.5H8v15h18v-15h-3.5M17 20.5V5M12 9.8 17 4.8l5 5"/></svg>',
+  ecran: '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="6" width="22" height="22" rx="5"/><path d="M17 12v10M12 17h10"/></svg>',
+  ajoute: '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="m8 18 6 6L27 10"/></svg>',
+}
+function proposeInstallation() { // -> promesse : résolue quand on continue sans installer
+  const p = $('porte'); if (!dansSafari || !p || Date.now() - (+stock.getItem(CLE_INSTALLE) || 0) < JOUR) return Promise.resolve()
+  const vraiSafari = /Safari\//.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA|DuckDuckGo|FBAN|FBAV|Instagram|Line\//.test(UA), base = laBase().projets, n = Object.keys(base).length, s = lisJ(CLE_SAUVE, {})
+  const aGarder = n > 0 && empreinte(base) !== (s.neuf || '')
+  const boite = p.querySelector('.boite'), logo = boite.querySelector('svg').outerHTML, avant = boite.innerHTML
+  boite.classList.add('large')
+  boite.innerHTML = `${logo}<h1>Installe l'appli</h1><div class="installe">
+    <p>Sur ${iPhone ? 'iPhone' : 'iPad'}, UNY atelier s'installe en trois gestes, sans App Store. Tes créations y sont à l'abri : dans Safari, elles finissent par s'effacer.</p>
+    ${aGarder ? `<div class="deja"><p>Tu as déjà ${compte(n, 'création')} ici. Sauvegarde-${n > 1 ? 'les' : 'la'} avant : dans l'appli, tu ${n > 1 ? 'les' : 'la'} retrouveras par <b>créations</b>, puis <b>Restaurer</b>.</p><button type="button" data-u="sauve">Sauvegarder ${n > 1 ? 'mes ' + n + ' créations' : 'ma création'}</button></div>` : ''}
+    <ol>${vraiSafari ? '' : `<li>${ICONE.ajoute}<span>Ouvre d'abord cette page dans <b>Safari</b><small>${esc(location.origin + location.pathname)}</small></span></li>`}
+      <li>${ICONE.partage}<span>Touche <b>Partager</b><small>${iPhone ? 'S\'il n\'est pas visible, touche d\'abord •••' : 'En haut de l\'écran, à droite de l\'adresse'}</small></span></li>
+      <li>${ICONE.ecran}<span>Choisis <b>Sur l'écran d'accueil</b><small>Plus bas dans la liste. Laisse « app web » activé si on te le propose</small></span></li>
+      <li>${ICONE.ajoute}<span>Touche <b>Ajouter</b>, puis ouvre la nouvelle icône ÜNY</span></li></ol>
+    <button type="button" class="sobre" data-u="continue">Continuer sans installer</button><p class="deja2">Déjà installée ? Ferme Safari et touche son icône.</p></div>`
+  return new Promise((ok) => {
+    boite.addEventListener('click', async function clic(e) {
+      const b = e.target.closest('[data-u]'); if (!b) return
+      if (b.dataset.u === 'sauve') { if (await sauvegarde()) { b.textContent = 'Sauvegarde enregistrée'; b.disabled = true } return }
+      stock.setItem(CLE_INSTALLE, String(Date.now()))
+      boite.removeEventListener('click', clic); boite.classList.remove('large'); boite.innerHTML = avant; ok()
+    })
+  })
+}
+
+// ---------- quand l'atelier ne peut pas s'ouvrir : on explique, et les créations restent sauvegardables ----------
+const a3D = () => { try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true } catch (e) { return false } }
+const SANS_3D = 'La 3D est bloquée sur cet appareil, et l\'atelier en a besoin. ' + (iOS ? 'Si le mode Isolement est activé, désactive-le pour ce site (Réglages, Confidentialité et sécurité).' : 'Active l\'accélération matérielle dans les réglages du navigateur, ou essaie un autre navigateur.')
+function ecranSecours(texte) { // l'atelier s'est arrêté pendant son démarrage : par-dessus la page
+  texteSecours = texte
+  const o = $('ouverture'); if (o) o.remove() // l'écran de chargement de l'atelier passerait devant
+  const f = ouvreFen('L\'atelier ne s\'ouvre pas', `<p>${esc(texte)}</p><p>Tes créations sont toujours là. Tu peux les sauvegarder tout de suite, par prudence.</p>`,
+    `<button type="button" class="gros prim" data-u="recharge">Réessayer</button><button type="button" class="gros" data-u="sauve">Sauvegarder ${nbCreations() > 1 ? 'mes ' + nbCreations() + ' créations' : 'ma création'}</button>${RETOUR ? '<button type="button" class="gros" data-u="avis">Prévenir Mano</button>' : ''}`)
+  f.querySelector('.fermer').remove()
+  f.addEventListener('click', (e) => { e.stopImmediatePropagation(); const b = e.target.closest('[data-u]'); if (!b) return; if (b.dataset.u === 'recharge') location.reload(); else if (b.dataset.u === 'sauve') sauvegarde().then((x) => x && info('Sauvegarde enregistrée')); else fenetreAvis() }, true)
+}
+
+
 
 // ---------- lancement de l'atelier ----------
 // touch-action pan-x pan-y (séance 7) : pas de zoom de toute la page au pincement ; la vue 3D et les pièces à plat
@@ -201,33 +619,40 @@ async function lanceAtelier() {
   const mq = document.querySelector('.marque b'); if (mq) mq.textContent = 'UNY atelier'; else { const m0 = document.querySelector('.marque'); if (m0) m0.title = 'UNY atelier' } // 7b : « ÜNY » dans la colonne des étapes
   window.claude = { use: (n) => (n === 'downloads' ? Promise.resolve({ save: enregistreFichier }) : Promise.reject(new Error('indisponible'))) }
   window.__unyVersion = VERSION
-  // eslint-disable-next-line no-new-func
-  new Function('localStorage', js)(stock)
+  const vierge = !stock.getItem(CLE_BASE)
+  try { new Function('localStorage', js)(stock) } catch (e) { // eslint-disable-line no-new-func
+    console.error('atelier :', e); ecranSecours('Quelque chose a coincé au démarrage de l\'atelier.')
+    if (attente) annonceMaj(attente) // une version corrigée attend peut-être déjà
+    return
+  }
+  completeAtelier(); notePremiere(vierge)
   if (attente) annonceMaj(attente)
+  setTimeout(rappelle, 20000)
 }
 // message sur l'écran d'ouverture (l'atelier n'a pas pu s'ouvrir) ; « Réessayer » relance sans recharger la page
 function ecranSouci(texte, reessai) {
   const t = $('porteTexte'), b = $('porteBtn'); if (!t) return
-  t.textContent = texte; t.className = 'souci'; b.hidden = !reessai
-  b.onclick = () => { if (perime) return location.reload(); t.textContent = 'Ouverture de l\'atelier…'; t.className = ''; b.hidden = true; lanceAtelier() }
+  t.textContent = texte; t.className = 'souci'; b.hidden = !reessai; souci = true
+  $('porteSauve').hidden = !nbCreations(); $('porteAvis').hidden = !RETOUR; $('porteAutres').hidden = $('porteSauve').hidden && $('porteAvis').hidden
+  $('porteSauve').onclick = async () => { if (await sauvegarde()) info('Sauvegarde enregistrée') }
+  $('porteAvis').onclick = () => fenetreAvis()
+  if (attente) annonceMaj(attente)
+  b.onclick = () => { if (perime || !a3D()) return location.reload(); t.textContent = 'Ouverture de l\'atelier…'; t.className = ''; b.hidden = $('porteAutres').hidden = true; lanceAtelier() }
 }
 
 // ---------- mises à jour (service worker) ----------
-let attente = null, majDemandee = false
+let attente = null, majDemandee = false, souci = false // souci : l'atelier n'a pas pu s'ouvrir (écran d'explication)
 function annonceMaj(reg) {
   attente = reg
-  if (!lance || $('majUny')) return
-  const d = document.createElement('div'); d.id = 'majUny'; d.setAttribute('role', 'status')
-  d.innerHTML = '<span>Nouvelle version d\'UNY atelier</span><button type="button" class="oui">Mettre à jour</button><button type="button" class="non">Plus tard</button>'
-  d.querySelector('.non').onclick = () => d.remove()
-  d.querySelector('.oui').onclick = async () => {
+  if (!lance && !souci) return
+  const r = $('rappelUny'); if (r) r.remove()
+  bandeau('majUny', 'Nouvelle version d\'UNY atelier', 'Mettre à jour', 'Plus tard', async (d) => {
     d.querySelector('.oui').disabled = true
     window.dispatchEvent(new Event('beforeunload')) // l'atelier enregistre la création ouverte
     await stock.vide()
     majDemandee = true
     if (reg.waiting) reg.waiting.postMessage('maj'); else location.reload()
-  }
-  document.body.appendChild(d)
+  })
 }
 function enregistreSW() {
   if (!('serviceWorker' in navigator)) return
@@ -252,9 +677,14 @@ async function demarre() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {})
   chargeBin().catch(() => {})
   await chargeStock()
-  await copieAvantVersion()
+  const message = await repare()
+  await copieDeSecurite()
   enregistreSW()
-  lanceAtelier()
+  envoieRetours(); addEventListener('online', envoieRetours)
+  if (!a3D()) return ecranSouci(SANS_3D, true)
+  await proposeInstallation()
+  await lanceAtelier()
+  if (message) bandeau('repriseUny', message, 'Voir les copies', 'Fermer', (d) => { d.remove(); fenetreSauvegarde() })
 }
 demarre()
 })()
