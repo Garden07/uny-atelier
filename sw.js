@@ -1,9 +1,9 @@
 // UNY atelier — service worker : l'appli marche hors connexion et se met à jour d'elle-même.
 // Chaque version publiée a son propre cache ; la nouvelle s'installe en arrière-plan, l'utilisateur choisit quand
 // l'adopter (bandeau « Nouvelle version »), puis l'ancien cache est effacé.
-const VERSION = '20261224-2304-350f22'
+const VERSION = '20261225-1722-844ada'
 const CACHE = 'uny-atelier-' + VERSION
-const FICHIERS = ["./", "index.html", "atelier.c62ed07852.bin", "manifest.webmanifest", "LICENCES.txt", "icones/apple-touch-icon.png", "icones/icone-192.png", "icones/icone-512.png"]
+const FICHIERS = ["./", "index.html", "atelier.32e109ae0c.bin", "manifest.webmanifest", "LICENCES.txt", "icones/apple-touch-icon.png", "icones/icone-192.png", "icones/icone-512.png"]
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(async (c) => {
